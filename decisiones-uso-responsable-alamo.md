@@ -41,3 +41,13 @@
 ## Revisión breve
 
 El aviso «La IA puede cometer errores. Verifica la información en las fuentes antes de usarla» permanece visible. Debajo de cada respuesta se muestra la fuente que respalda la información o se indica que falta una fuente verificada. La opción **Hablar con una persona** permite ubicar el canal de atención humana en la maqueta.
+
+## Manejo de múltiples usuarios
+
+Cada usuario tendrá una conversación independiente para
+evitar que sus mensajes se mezclen con los de otras personas.
+
+El asistente no compartirá historiales ni información privada
+de otros usuarios. Las consultas que requieran verificar la
+identidad serán derivadas a un asesor humano.
+
