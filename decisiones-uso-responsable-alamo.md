@@ -51,3 +51,15 @@ El asistente no compartirá historiales ni información privada
 de otros usuarios. Las consultas que requieran verificar la
 identidad serán derivadas a un asesor humano.
 
+## Funciones y decisiones en la aplicación funcional
+
+| Decisión | Implementación |
+|---|---|
+| Separación entre usuarios | Autenticación por Supabase. El servidor obtiene el identificador de la sesión, consulta sus mensajes y aplica políticas RLS sobre las filas del historial; el usuario puede borrar su propia conversación. |
+| Transparencia | Aviso de que las respuestas son generadas por IA y pueden contener errores, visible durante la conversación. Cada mensaje del asistente está identificado como IA. |
+| Respuestas fundamentadas | El sistema entrega al modelo solo las fuentes activas como referencia sobre Álamo y le pide declarar incertidumbre cuando falte información. El código valida las claves de las citas contra las fuentes existentes. |
+| Atención humana | Se solicita derivación para datos privados, identidad, casos concretos, reclamaciones, decisiones económicas importantes o información que no aparece en las fuentes. Hay un enlace de contacto por correo. |
+| Privacidad y equidad | No solicitar información sensible innecesaria ni compartir datos de terceros. Aplicar los mismos criterios a personas y zonas. El historial reciente se envía a OpenRouter como contexto; no debe incluir datos sensibles. |
+| Fallos de conexión | Se informa al usuario si no es posible generar una respuesta (por ejemplo, saturación del modelo). La clave de OpenRouter se mantiene en el servidor. |
+
+Las fuentes «Guía de entregas» y «Protocolo de atención» son ejemplos académicos. Para un uso real se deben sustituir por documentación vigente aprobada por la empresa. Las reglas del prompt y el filtrado de citas reducen riesgos, pero no garantizan que todas las respuestas sean correctas; se requiere verificación y supervisión humana. La separación entre usuarios se revisó en el código y no se ha probado con dos cuentas distintas.

@@ -1,0 +1,134 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Never @import a remote URL.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Design system: beige + vinotinto (wine) palette of Álamo.
+ * All colors are oklch tokens; components use the semantic classes mapped below.
+ */
+
+@theme inline {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-wine-deep: var(--wine-deep);
+  --color-wine-border: var(--wine-border);
+  --color-field: var(--field);
+  --color-notice: var(--notice);
+  --color-notice-border: var(--notice-border);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-accent: var(--rail-accent);
+  --color-brand-mark: var(--brand-mark);
+  --shadow-workspace: 0 1rem 3.75rem oklch(0.276 0.072 2.2 / 7%);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  /* canvas (beige) and ink */
+  --background: oklch(0.926 0.019 75.3);
+  --foreground: oklch(0.265 0.017 12.2);
+  /* paper */
+  --card: oklch(0.995 0.005 78.3);
+  --card-foreground: oklch(0.265 0.017 12.2);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  /* wine */
+  --primary: oklch(0.387 0.107 3.5);
+  --primary-foreground: oklch(0.973 0.018 64.9);
+  --wine-deep: oklch(0.276 0.072 2.2);
+  --wine-border: oklch(0.753 0.047 357.4);
+  /* wine light */
+  --secondary: oklch(0.927 0.019 356.4);
+  --secondary-foreground: oklch(0.276 0.072 2.2);
+  --accent: oklch(0.927 0.019 356.4);
+  --accent-foreground: oklch(0.276 0.072 2.2);
+  /* cream */
+  --muted: oklch(0.969 0.012 79.8);
+  --muted-foreground: oklch(0.473 0.03 3.1);
+  --field: oklch(0.961 0.013 71.3);
+  --destructive: oklch(0.5 0.19 27);
+  --destructive-foreground: oklch(0.995 0.005 78.3);
+  --border: oklch(0.894 0.019 52);
+  --input: oklch(0.894 0.019 52);
+  --ring: oklch(0.387 0.107 3.5);
+  /* notice (AI warning, human support) */
+  --notice: oklch(0.946 0.016 358);
+  --notice-border: oklch(0.829 0.039 355.3);
+  /* brand rail */
+  --rail-start: oklch(0.33 0.088 2.8);
+  --rail-foreground: oklch(0.973 0.018 64.9);
+  --rail-muted: oklch(0.888 0.035 6.8);
+  --rail-accent: oklch(0.822 0.065 358.7);
+  --brand-mark: oklch(0.904 0.032 59.7);
+}
+
+@utility bg-rail {
+  background-image: linear-gradient(155deg, var(--rail-start) 0%, var(--wine-deep) 70%);
+}
+
+@utility typing-dot {
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-0.25rem);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typing-dot {
+      animation: none;
+    }
+  }
+}
